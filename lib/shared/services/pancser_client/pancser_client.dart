@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:nem_pancser/features/buy/category/model/dish_category.dart';
+import 'package:nem_pancser/features/buy/create_pizza/dto/pizza_property.dto.dart';
 import 'package:nem_pancser/features/buy/dish_list/model/dish_header.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -35,4 +36,7 @@ abstract class PancserClient {
 
   @GET('/dishes/saladExtras')
   Future<List<DishAccessoryDto>> getSaladExtras();
+
+  @GET('/dishes/pizzaProperties')
+  Future<List<PizzaPropertyDto>> getPizzaProperties();
 }

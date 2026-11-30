@@ -5,17 +5,20 @@ part 'pizza_property.freezed.dart';
 @freezed
 sealed class PizzaProperty with _$PizzaProperty {
   const factory PizzaProperty.size({
-    required String value,
+    required String id,
+    required String name,
     @Default(0) int price,
   }) = Size;
 
   const factory PizzaProperty.sauce({
-    required String value,
+    required String id,
+    required String name,
     @Default(0) int price,
   }) = Sauce;
 
   const factory PizzaProperty.topping({
-    required String value,
+    required String id,
+    required String name,
     @Default(0) int price,
   }) = Topping;
 }

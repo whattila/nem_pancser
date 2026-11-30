@@ -43,7 +43,7 @@ sealed class CartItem with _$CartItem {
 
   String get displayName =>
       when(
-        pizza: (size, _, _, _) => 'Pizza, ${size.value}',
+        pizza: (size, _, _, _) => 'Pizza, ${size.name}',
         dishWithOptions: (dish, _, _, _) => dish.name,
         salad: (dish, _, _) => dish.name
       );
@@ -52,8 +52,8 @@ sealed class CartItem with _$CartItem {
       when(
         pizza: (_, sauce, toppings, _)
           => [
-            'Alap: ${sauce.value}',
-            'Feltétek: ${toppings.map((t) => t.value).join(', ')}'
+            'Alap: ${sauce.name}',
+            'Feltétek: ${toppings.map((t) => t.name).join(', ')}'
           ],
         dishWithOptions: (dish, selectedSideDish, selectedMeatOption, _)
           => [

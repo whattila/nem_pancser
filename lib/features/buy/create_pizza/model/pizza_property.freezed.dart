@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PizzaProperty {
 
- String get value; int get price;
+ String get id; String get name; int get price;
 /// Create a copy of PizzaProperty
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $PizzaPropertyCopyWith<PizzaProperty> get copyWith => _$PizzaPropertyCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PizzaProperty&&(identical(other.value, value) || other.value == value)&&(identical(other.price, price) || other.price == price));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PizzaProperty&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,value,price);
+int get hashCode => Object.hash(runtimeType,id,name,price);
 
 @override
 String toString() {
-  return 'PizzaProperty(value: $value, price: $price)';
+  return 'PizzaProperty(id: $id, name: $name, price: $price)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $PizzaPropertyCopyWith<$Res>  {
   factory $PizzaPropertyCopyWith(PizzaProperty value, $Res Function(PizzaProperty) _then) = _$PizzaPropertyCopyWithImpl;
 @useResult
 $Res call({
- String value, int price
+ String id, String name, int price
 });
 
 
@@ -62,9 +62,10 @@ class _$PizzaPropertyCopyWithImpl<$Res>
 
 /// Create a copy of PizzaProperty
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? value = null,Object? price = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? price = null,}) {
   return _then(_self.copyWith(
-value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as int,
   ));
@@ -154,12 +155,12 @@ return topping(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String value,  int price)?  size,TResult Function( String value,  int price)?  sauce,TResult Function( String value,  int price)?  topping,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String id,  String name,  int price)?  size,TResult Function( String id,  String name,  int price)?  sauce,TResult Function( String id,  String name,  int price)?  topping,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case Size() when size != null:
-return size(_that.value,_that.price);case Sauce() when sauce != null:
-return sauce(_that.value,_that.price);case Topping() when topping != null:
-return topping(_that.value,_that.price);case _:
+return size(_that.id,_that.name,_that.price);case Sauce() when sauce != null:
+return sauce(_that.id,_that.name,_that.price);case Topping() when topping != null:
+return topping(_that.id,_that.name,_that.price);case _:
   return orElse();
 
 }
@@ -177,12 +178,12 @@ return topping(_that.value,_that.price);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String value,  int price)  size,required TResult Function( String value,  int price)  sauce,required TResult Function( String value,  int price)  topping,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String id,  String name,  int price)  size,required TResult Function( String id,  String name,  int price)  sauce,required TResult Function( String id,  String name,  int price)  topping,}) {final _that = this;
 switch (_that) {
 case Size():
-return size(_that.value,_that.price);case Sauce():
-return sauce(_that.value,_that.price);case Topping():
-return topping(_that.value,_that.price);}
+return size(_that.id,_that.name,_that.price);case Sauce():
+return sauce(_that.id,_that.name,_that.price);case Topping():
+return topping(_that.id,_that.name,_that.price);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -196,12 +197,12 @@ return topping(_that.value,_that.price);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String value,  int price)?  size,TResult? Function( String value,  int price)?  sauce,TResult? Function( String value,  int price)?  topping,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String id,  String name,  int price)?  size,TResult? Function( String id,  String name,  int price)?  sauce,TResult? Function( String id,  String name,  int price)?  topping,}) {final _that = this;
 switch (_that) {
 case Size() when size != null:
-return size(_that.value,_that.price);case Sauce() when sauce != null:
-return sauce(_that.value,_that.price);case Topping() when topping != null:
-return topping(_that.value,_that.price);case _:
+return size(_that.id,_that.name,_that.price);case Sauce() when sauce != null:
+return sauce(_that.id,_that.name,_that.price);case Topping() when topping != null:
+return topping(_that.id,_that.name,_that.price);case _:
   return null;
 
 }
@@ -213,10 +214,11 @@ return topping(_that.value,_that.price);case _:
 
 
 class Size implements PizzaProperty {
-  const Size({required this.value, this.price = 0});
+  const Size({required this.id, required this.name, this.price = 0});
   
 
-@override final  String value;
+@override final  String id;
+@override final  String name;
 @override@JsonKey() final  int price;
 
 /// Create a copy of PizzaProperty
@@ -229,16 +231,16 @@ $SizeCopyWith<Size> get copyWith => _$SizeCopyWithImpl<Size>(this, _$identity);
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Size&&(identical(other.value, value) || other.value == value)&&(identical(other.price, price) || other.price == price));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Size&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,value,price);
+int get hashCode => Object.hash(runtimeType,id,name,price);
 
 @override
 String toString() {
-  return 'PizzaProperty.size(value: $value, price: $price)';
+  return 'PizzaProperty.size(id: $id, name: $name, price: $price)';
 }
 
 
@@ -249,7 +251,7 @@ abstract mixin class $SizeCopyWith<$Res> implements $PizzaPropertyCopyWith<$Res>
   factory $SizeCopyWith(Size value, $Res Function(Size) _then) = _$SizeCopyWithImpl;
 @override @useResult
 $Res call({
- String value, int price
+ String id, String name, int price
 });
 
 
@@ -266,9 +268,10 @@ class _$SizeCopyWithImpl<$Res>
 
 /// Create a copy of PizzaProperty
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? value = null,Object? price = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? price = null,}) {
   return _then(Size(
-value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as int,
   ));
@@ -281,10 +284,11 @@ as int,
 
 
 class Sauce implements PizzaProperty {
-  const Sauce({required this.value, this.price = 0});
+  const Sauce({required this.id, required this.name, this.price = 0});
   
 
-@override final  String value;
+@override final  String id;
+@override final  String name;
 @override@JsonKey() final  int price;
 
 /// Create a copy of PizzaProperty
@@ -297,16 +301,16 @@ $SauceCopyWith<Sauce> get copyWith => _$SauceCopyWithImpl<Sauce>(this, _$identit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Sauce&&(identical(other.value, value) || other.value == value)&&(identical(other.price, price) || other.price == price));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Sauce&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,value,price);
+int get hashCode => Object.hash(runtimeType,id,name,price);
 
 @override
 String toString() {
-  return 'PizzaProperty.sauce(value: $value, price: $price)';
+  return 'PizzaProperty.sauce(id: $id, name: $name, price: $price)';
 }
 
 
@@ -317,7 +321,7 @@ abstract mixin class $SauceCopyWith<$Res> implements $PizzaPropertyCopyWith<$Res
   factory $SauceCopyWith(Sauce value, $Res Function(Sauce) _then) = _$SauceCopyWithImpl;
 @override @useResult
 $Res call({
- String value, int price
+ String id, String name, int price
 });
 
 
@@ -334,9 +338,10 @@ class _$SauceCopyWithImpl<$Res>
 
 /// Create a copy of PizzaProperty
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? value = null,Object? price = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? price = null,}) {
   return _then(Sauce(
-value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as int,
   ));
@@ -349,10 +354,11 @@ as int,
 
 
 class Topping implements PizzaProperty {
-  const Topping({required this.value, this.price = 0});
+  const Topping({required this.id, required this.name, this.price = 0});
   
 
-@override final  String value;
+@override final  String id;
+@override final  String name;
 @override@JsonKey() final  int price;
 
 /// Create a copy of PizzaProperty
@@ -365,16 +371,16 @@ $ToppingCopyWith<Topping> get copyWith => _$ToppingCopyWithImpl<Topping>(this, _
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Topping&&(identical(other.value, value) || other.value == value)&&(identical(other.price, price) || other.price == price));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Topping&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,value,price);
+int get hashCode => Object.hash(runtimeType,id,name,price);
 
 @override
 String toString() {
-  return 'PizzaProperty.topping(value: $value, price: $price)';
+  return 'PizzaProperty.topping(id: $id, name: $name, price: $price)';
 }
 
 
@@ -385,7 +391,7 @@ abstract mixin class $ToppingCopyWith<$Res> implements $PizzaPropertyCopyWith<$R
   factory $ToppingCopyWith(Topping value, $Res Function(Topping) _then) = _$ToppingCopyWithImpl;
 @override @useResult
 $Res call({
- String value, int price
+ String id, String name, int price
 });
 
 
@@ -402,9 +408,10 @@ class _$ToppingCopyWithImpl<$Res>
 
 /// Create a copy of PizzaProperty
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? value = null,Object? price = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? price = null,}) {
   return _then(Topping(
-value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as int,
   ));

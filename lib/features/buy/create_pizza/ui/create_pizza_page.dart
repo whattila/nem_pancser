@@ -116,7 +116,7 @@ class CreatePizzaView extends StatelessWidget {
                               value: size,
                               activeColor: const Color(0xFFBD3E11),
                             ),
-                            title: Text('${size.value} - ${size.price} Ft'),
+                            title: Text('${size.name} - ${size.price} Ft'),
                           ),
                         ))
                       .toList(),
@@ -160,7 +160,7 @@ class CreatePizzaView extends StatelessWidget {
                             value: sauce,
                             activeColor: const Color(0xFFBD3E11),
                           ),
-                          title: Text('${sauce.value}${sauce.price != 0 ? ' - ${sauce.price} Ft' : ''}'),
+                          title: Text('${sauce.name}${sauce.price != 0 ? ' - ${sauce.price} Ft' : ''}'),
                         ),
                       ))
                           .toList(),
@@ -201,7 +201,7 @@ class CreatePizzaView extends StatelessWidget {
                                 ? Colors.orange.withValues(alpha: 0.1)
                                 : Colors.transparent,
                             child: CheckboxListTile(
-                              title: Text(topping.value),
+                              title: Text(topping.name),
                               subtitle: topping.price != 0 ? Text('${topping.price} Ft') : null,
                               value: isSelected,
                               onChanged: (bool? value) {
