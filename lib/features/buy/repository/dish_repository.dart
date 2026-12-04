@@ -8,8 +8,7 @@ import 'package:nem_pancser/features/buy/dish_list/model/dish_header.dart';
 import 'package:nem_pancser/shared/services/pancser_client/pancser_client.dart';
 
 import '../dish_details/dto/dish/dish.dto.dart';
-import '../dish_details/dto/dish_accessory/dish_accessory.dto.dart';
-import '../dish_details/dto/dish_accessory/dish_accessory_type.dart';
+import '../dish_details/dto/dish_options/dish_options.dto.dart';
 
 class DishRepository {
   DishRepository(this._pancserClient);
@@ -36,49 +35,31 @@ class DishRepository {
       await _pancserClient.getDishesByCategory(id: categoryId);
 
   Future<(Dish, List<SideDish>?, List<MeatOption>?, List<SaladExtra>?)> getDish(String dishId) async {
-      final dishDto = await _pancserClient.getDish(id: dishId);
-      List<SideDish>? sideDishes;
-      List<MeatOption>? meatOptions;
-      List<SaladExtra>? saladExtras;
-
-      if (dishDto.hasSideDishOption) {
-        if (_sideDishes.isEmpty) {
-          await _getDishOptions();
-        }
-        sideDishes = _sideDishes;
-      }
-      if (dishDto.hasMeatOption) {
-        if (_meatOptions.isEmpty) {
-          await _getDishOptions();
-        }
-        meatOptions = _meatOptions;
-      }
-      if (dishDto.hasSaladExtraOption) {
-        if (_saladExtras.isEmpty) {
-          final dtos = await _pancserClient.getSaladExtras();
-          _saladExtras.addAll(dtos.map((dto) => dto.toModel() as SaladExtra));
-        }
-        saladExtras = _saladExtras;
-      }
-
-      return (dishDto.toModel(), sideDishes, meatOptions, saladExtras);
-  }
-
-  Future<void> _getDishOptions() async {
-    final dtos = await _pancserClient.getDishOptions();
-    for (final dto in dtos) {
-      switch (dto.type) {
-        case DishAccessoryType.sideDish:
-          _sideDishes.add(dto.toModel() as SideDish);
-          break;
-        case DishAccessoryType.meatOption:
-          _meatOptions.add(dto.toModel() as MeatOption);
-          break;
-        default:
-          developer.log('Invalid dish accessory type: ${dto.type}');
-      }
+    final dishDto = await _pancserClient.getDish(id: dishId);
+    if ((dishDto.hasMeatOption && _meatOptions.isEmpty) ||
+        (dishDto.hasSideDishOption && _sideDishes.isEmpty)) {
+      final dishOptionsDto = await _pancserClient.getDishOptions();
+      _sideDishes.addAll(dishOptionsDto.sideDishes);
+      _meatOptions.addAll(dishOptionsDto.meatOptions);
     }
+    if (dishDto.hasSaladExtraOption && _saladExtras.isEmpty) {
+      _saladExtras.addAll(await _pancserClient.getSaladExtras());
+    }
+    return (
+      dishDto.toModel(),
+      dishDto.hasSideDishOption ? _sideDishes : null,
+      dishDto.hasMeatOption ? _meatOptions : null,
+      dishDto.hasSaladExtraOption ? _saladExtras : null,
+    );
   }
 
-  List<PizzaProperty> getAllPizzaProperties() => throw UnimplementedError();
+  Future<(List<Size>, List<Sauce>, List<Topping>)> getPizzaProperties() async {
+    if (_pizzaSizes.isEmpty || _pizzaSauces.isEmpty || _pizzaToppings.isEmpty) {
+      final pizzaPropertiesDto = await _pancserClient.getPizzaProperties();
+      _pizzaSizes.addAll(pizzaPropertiesDto.sizes);
+      _pizzaSauces.addAll(pizzaPropertiesDto.sauces);
+      _pizzaToppings.addAll(pizzaPropertiesDto.toppings);
+    }
+    return (_pizzaSizes, _pizzaSauces, _pizzaToppings);
+  }
 }

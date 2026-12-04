@@ -11,6 +11,34 @@ part of 'pizza_property.dart';
 
 // dart format off
 T _$identity<T>(T value) => value;
+PizzaProperty _$PizzaPropertyFromJson(
+  Map<String, dynamic> json
+) {
+        switch (json['runtimeType']) {
+                  case 'size':
+          return Size.fromJson(
+            json
+          );
+                case 'sauce':
+          return Sauce.fromJson(
+            json
+          );
+                case 'topping':
+          return Topping.fromJson(
+            json
+          );
+        
+          default:
+            throw CheckedFromJsonException(
+  json,
+  'runtimeType',
+  'PizzaProperty',
+  'Invalid union type "${json['runtimeType']}"!'
+);
+        }
+      
+}
+
 /// @nodoc
 mixin _$PizzaProperty {
 
@@ -21,6 +49,8 @@ mixin _$PizzaProperty {
 @pragma('vm:prefer-inline')
 $PizzaPropertyCopyWith<PizzaProperty> get copyWith => _$PizzaPropertyCopyWithImpl<PizzaProperty>(this as PizzaProperty, _$identity);
 
+  /// Serializes this PizzaProperty to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -28,7 +58,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is PizzaProperty&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,id,name,price);
 
@@ -211,15 +241,19 @@ return topping(_that.id,_that.name,_that.price);case _:
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class Size implements PizzaProperty {
-  const Size({required this.id, required this.name, this.price = 0});
-  
+  const Size({required this.id, required this.name, this.price = 0, final  String? $type}): $type = $type ?? 'size';
+  factory Size.fromJson(Map<String, dynamic> json) => _$SizeFromJson(json);
 
 @override final  String id;
 @override final  String name;
 @override@JsonKey() final  int price;
+
+@JsonKey(name: 'runtimeType')
+final String $type;
+
 
 /// Create a copy of PizzaProperty
 /// with the given fields replaced by the non-null parameter values.
@@ -227,14 +261,17 @@ class Size implements PizzaProperty {
 @pragma('vm:prefer-inline')
 $SizeCopyWith<Size> get copyWith => _$SizeCopyWithImpl<Size>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$SizeToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is Size&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,id,name,price);
 
@@ -281,15 +318,19 @@ as int,
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class Sauce implements PizzaProperty {
-  const Sauce({required this.id, required this.name, this.price = 0});
-  
+  const Sauce({required this.id, required this.name, this.price = 0, final  String? $type}): $type = $type ?? 'sauce';
+  factory Sauce.fromJson(Map<String, dynamic> json) => _$SauceFromJson(json);
 
 @override final  String id;
 @override final  String name;
 @override@JsonKey() final  int price;
+
+@JsonKey(name: 'runtimeType')
+final String $type;
+
 
 /// Create a copy of PizzaProperty
 /// with the given fields replaced by the non-null parameter values.
@@ -297,14 +338,17 @@ class Sauce implements PizzaProperty {
 @pragma('vm:prefer-inline')
 $SauceCopyWith<Sauce> get copyWith => _$SauceCopyWithImpl<Sauce>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$SauceToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is Sauce&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,id,name,price);
 
@@ -351,15 +395,19 @@ as int,
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class Topping implements PizzaProperty {
-  const Topping({required this.id, required this.name, this.price = 0});
-  
+  const Topping({required this.id, required this.name, this.price = 0, final  String? $type}): $type = $type ?? 'topping';
+  factory Topping.fromJson(Map<String, dynamic> json) => _$ToppingFromJson(json);
 
 @override final  String id;
 @override final  String name;
 @override@JsonKey() final  int price;
+
+@JsonKey(name: 'runtimeType')
+final String $type;
+
 
 /// Create a copy of PizzaProperty
 /// with the given fields replaced by the non-null parameter values.
@@ -367,14 +415,17 @@ class Topping implements PizzaProperty {
 @pragma('vm:prefer-inline')
 $ToppingCopyWith<Topping> get copyWith => _$ToppingCopyWithImpl<Topping>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$ToppingToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is Topping&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,id,name,price);
 

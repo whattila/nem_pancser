@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'dish_accessory.freezed.dart';
+part 'dish_accessory.g.dart';
 
 @freezed
 sealed class DishAccessory with _$DishAccessory {
@@ -21,4 +22,6 @@ sealed class DishAccessory with _$DishAccessory {
     required String name,
     @Default(0) int price,
   }) = SaladExtra;
+
+  factory DishAccessory.fromJson(Map<String, dynamic> json) => _$DishAccessoryFromJson(json);
 }

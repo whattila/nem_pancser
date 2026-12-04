@@ -26,7 +26,8 @@ class _PancserClient implements PancserClient {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = loginDto;
+    final _data = <String, dynamic>{};
+    _data.addAll(loginDto.toJson());
     final _options = _setStreamType<UserAccessData>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -55,7 +56,8 @@ class _PancserClient implements PancserClient {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = registrationDto;
+    final _data = <String, dynamic>{};
+    _data.addAll(registrationDto.toJson());
     final _options = _setStreamType<UserAccessData>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -163,12 +165,12 @@ class _PancserClient implements PancserClient {
   }
 
   @override
-  Future<List<DishAccessoryDto>> getDishOptions() async {
+  Future<DishOptionsDto> getDishOptions() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<List<DishAccessoryDto>>(
+    final _options = _setStreamType<DishOptionsDto>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -178,14 +180,10 @@ class _PancserClient implements PancserClient {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<List<dynamic>>(_options);
-    late List<DishAccessoryDto> _value;
+    final _result = await _dio.fetch<Map<String, Object?>>(_options);
+    late DishOptionsDto _value;
     try {
-      _value = _result.data!
-          .map(
-            (dynamic i) => DishAccessoryDto.fromJson(i as Map<String, dynamic>),
-          )
-          .toList();
+      _value = DishOptionsDto.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
@@ -194,12 +192,12 @@ class _PancserClient implements PancserClient {
   }
 
   @override
-  Future<List<DishAccessoryDto>> getSaladExtras() async {
+  Future<List<SaladExtra>> getSaladExtras() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<List<DishAccessoryDto>>(
+    final _options = _setStreamType<List<SaladExtra>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -210,12 +208,10 @@ class _PancserClient implements PancserClient {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<List<dynamic>>(_options);
-    late List<DishAccessoryDto> _value;
+    late List<SaladExtra> _value;
     try {
       _value = _result.data!
-          .map(
-            (dynamic i) => DishAccessoryDto.fromJson(i as Map<String, dynamic>),
-          )
+          .map((dynamic i) => SaladExtra.fromJson(i as Map<String, dynamic>))
           .toList();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
@@ -225,12 +221,12 @@ class _PancserClient implements PancserClient {
   }
 
   @override
-  Future<List<PizzaPropertyDto>> getPizzaProperties() async {
+  Future<PizzaPropertiesDto> getPizzaProperties() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<List<PizzaPropertyDto>>(
+    final _options = _setStreamType<PizzaPropertiesDto>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -240,14 +236,10 @@ class _PancserClient implements PancserClient {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<List<dynamic>>(_options);
-    late List<PizzaPropertyDto> _value;
+    final _result = await _dio.fetch<Map<String, Object?>>(_options);
+    late PizzaPropertiesDto _value;
     try {
-      _value = _result.data!
-          .map(
-            (dynamic i) => PizzaPropertyDto.fromJson(i as Map<String, dynamic>),
-          )
-          .toList();
+      _value = PizzaPropertiesDto.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;

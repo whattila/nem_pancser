@@ -10,7 +10,7 @@ import '../../cart/service/cart.dart';
 import '../../repository/dish_repository.dart';
 
 class CreatePizzaBloc extends Bloc<CreatePizzaEvent, CreatePizzaState> {
-  CreatePizzaBloc(this._itemsRepository, this._cart)
+  CreatePizzaBloc(this._dishRepository, this._cart)
     : super(const CreatePizzaInitialState()) {
         on<CreatePizzaStarted>(_onCreatePizzaStarted);
         on<CreatePizzaSelectedSizeChanged>(_onSizeChanged);
@@ -21,17 +21,12 @@ class CreatePizzaBloc extends Bloc<CreatePizzaEvent, CreatePizzaState> {
         on<CreatePizzaNoToppingCanceled>(_onNoToppingCanceled);
     }
 
-  final DishRepository _itemsRepository;
+  final DishRepository _dishRepository;
   final Cart _cart;
 
-  FutureOr<void> _onCreatePizzaStarted(CreatePizzaStarted event, Emitter<CreatePizzaState> emit) {
+  Future<void> _onCreatePizzaStarted(CreatePizzaStarted event, Emitter<CreatePizzaState> emit) async {
     emit(const CreatePizzaLoadingState());
-    final allProperties = _itemsRepository.getAllPizzaProperties();
-
-    final sizes = allProperties.whereType<Size>().toList();
-    final sauces = allProperties.whereType<Sauce>().toList();
-    final toppings = allProperties.whereType<Topping>().toList();
-
+    final (sizes, sauces, toppings) = await _dishRepository.getPizzaProperties();
     emit(CreatePizzaInProgressState(
       sizes: sizes,
       sauces: sauces,

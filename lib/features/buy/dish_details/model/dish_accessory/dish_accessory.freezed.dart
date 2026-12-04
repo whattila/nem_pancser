@@ -11,6 +11,34 @@ part of 'dish_accessory.dart';
 
 // dart format off
 T _$identity<T>(T value) => value;
+DishAccessory _$DishAccessoryFromJson(
+  Map<String, dynamic> json
+) {
+        switch (json['runtimeType']) {
+                  case 'sideDish':
+          return SideDish.fromJson(
+            json
+          );
+                case 'meatOption':
+          return MeatOption.fromJson(
+            json
+          );
+                case 'saladExtra':
+          return SaladExtra.fromJson(
+            json
+          );
+        
+          default:
+            throw CheckedFromJsonException(
+  json,
+  'runtimeType',
+  'DishAccessory',
+  'Invalid union type "${json['runtimeType']}"!'
+);
+        }
+      
+}
+
 /// @nodoc
 mixin _$DishAccessory {
 
@@ -21,6 +49,8 @@ mixin _$DishAccessory {
 @pragma('vm:prefer-inline')
 $DishAccessoryCopyWith<DishAccessory> get copyWith => _$DishAccessoryCopyWithImpl<DishAccessory>(this as DishAccessory, _$identity);
 
+  /// Serializes this DishAccessory to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -28,7 +58,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is DishAccessory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,id,name,price);
 
@@ -211,15 +241,19 @@ return saladExtra(_that.id,_that.name,_that.price);case _:
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class SideDish implements DishAccessory {
-  const SideDish({required this.id, required this.name, this.price = 0});
-  
+  const SideDish({required this.id, required this.name, this.price = 0, final  String? $type}): $type = $type ?? 'sideDish';
+  factory SideDish.fromJson(Map<String, dynamic> json) => _$SideDishFromJson(json);
 
 @override final  String id;
 @override final  String name;
 @override@JsonKey() final  int price;
+
+@JsonKey(name: 'runtimeType')
+final String $type;
+
 
 /// Create a copy of DishAccessory
 /// with the given fields replaced by the non-null parameter values.
@@ -227,14 +261,17 @@ class SideDish implements DishAccessory {
 @pragma('vm:prefer-inline')
 $SideDishCopyWith<SideDish> get copyWith => _$SideDishCopyWithImpl<SideDish>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$SideDishToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is SideDish&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,id,name,price);
 
@@ -281,15 +318,19 @@ as int,
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class MeatOption implements DishAccessory {
-  const MeatOption({required this.id, required this.name, this.price = 0});
-  
+  const MeatOption({required this.id, required this.name, this.price = 0, final  String? $type}): $type = $type ?? 'meatOption';
+  factory MeatOption.fromJson(Map<String, dynamic> json) => _$MeatOptionFromJson(json);
 
 @override final  String id;
 @override final  String name;
 @override@JsonKey() final  int price;
+
+@JsonKey(name: 'runtimeType')
+final String $type;
+
 
 /// Create a copy of DishAccessory
 /// with the given fields replaced by the non-null parameter values.
@@ -297,14 +338,17 @@ class MeatOption implements DishAccessory {
 @pragma('vm:prefer-inline')
 $MeatOptionCopyWith<MeatOption> get copyWith => _$MeatOptionCopyWithImpl<MeatOption>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$MeatOptionToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is MeatOption&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,id,name,price);
 
@@ -351,15 +395,19 @@ as int,
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class SaladExtra implements DishAccessory {
-  const SaladExtra({required this.id, required this.name, this.price = 0});
-  
+  const SaladExtra({required this.id, required this.name, this.price = 0, final  String? $type}): $type = $type ?? 'saladExtra';
+  factory SaladExtra.fromJson(Map<String, dynamic> json) => _$SaladExtraFromJson(json);
 
 @override final  String id;
 @override final  String name;
 @override@JsonKey() final  int price;
+
+@JsonKey(name: 'runtimeType')
+final String $type;
+
 
 /// Create a copy of DishAccessory
 /// with the given fields replaced by the non-null parameter values.
@@ -367,14 +415,17 @@ class SaladExtra implements DishAccessory {
 @pragma('vm:prefer-inline')
 $SaladExtraCopyWith<SaladExtra> get copyWith => _$SaladExtraCopyWithImpl<SaladExtra>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$SaladExtraToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is SaladExtra&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,id,name,price);
 
