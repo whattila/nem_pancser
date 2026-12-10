@@ -69,27 +69,16 @@ class DishDetailsBloc extends Bloc<DishDetailsEvent, DishDetailsState> {
 
   void _onFinished(DishDetailsFinished event, Emitter<DishDetailsState> emit) {
     final inProgressState = state as DishDetailsInProgress;
-
     if (inProgressState.isSideDishSelected && inProgressState.isMeatOptionSelected) {
-      late CartItem dish;
-
-      if (inProgressState.saladExtras != null) {
-        dish = Salad(
-            dish: inProgressState.dish,
-            selectedSaladExtras: inProgressState.selectedSaladExtras,
-            amount: inProgressState.amount
-        );
-      }
-      else {
-        dish = DishWithOptions(
+      _cart.add(
+          DishWithOptions(
             dish: inProgressState.dish,
             selectedSideDish: inProgressState.selectedSideDish,
             selectedMeatOption: inProgressState.selectedMeatOption,
+            selectedSaladExtras: inProgressState.selectedSaladExtras,
             amount: inProgressState.amount
-        );
-      }
-
-      _cart.add(dish);
+          )
+      );
       emit(const DishDetailsDone());
     }
     else {

@@ -86,13 +86,12 @@ extension CartItemPatterns on CartItem {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( Pizza value)?  pizza,TResult Function( DishWithOptions value)?  dishWithOptions,TResult Function( Salad value)?  salad,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( Pizza value)?  pizza,TResult Function( DishWithOptions value)?  dishWithOptions,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case Pizza() when pizza != null:
 return pizza(_that);case DishWithOptions() when dishWithOptions != null:
-return dishWithOptions(_that);case Salad() when salad != null:
-return salad(_that);case _:
+return dishWithOptions(_that);case _:
   return orElse();
 
 }
@@ -110,13 +109,12 @@ return salad(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( Pizza value)  pizza,required TResult Function( DishWithOptions value)  dishWithOptions,required TResult Function( Salad value)  salad,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( Pizza value)  pizza,required TResult Function( DishWithOptions value)  dishWithOptions,}){
 final _that = this;
 switch (_that) {
 case Pizza():
 return pizza(_that);case DishWithOptions():
-return dishWithOptions(_that);case Salad():
-return salad(_that);}
+return dishWithOptions(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -130,13 +128,12 @@ return salad(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( Pizza value)?  pizza,TResult? Function( DishWithOptions value)?  dishWithOptions,TResult? Function( Salad value)?  salad,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( Pizza value)?  pizza,TResult? Function( DishWithOptions value)?  dishWithOptions,}){
 final _that = this;
 switch (_that) {
 case Pizza() when pizza != null:
 return pizza(_that);case DishWithOptions() when dishWithOptions != null:
-return dishWithOptions(_that);case Salad() when salad != null:
-return salad(_that);case _:
+return dishWithOptions(_that);case _:
   return null;
 
 }
@@ -153,12 +150,11 @@ return salad(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Size size,  Sauce sauce,  Set<Topping> toppings,  int amount)?  pizza,TResult Function( Dish dish,  SideDish? selectedSideDish,  MeatOption? selectedMeatOption,  int amount)?  dishWithOptions,TResult Function( Dish dish,  Set<SaladExtra> selectedSaladExtras,  int amount)?  salad,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Size size,  Sauce sauce,  Set<Topping> toppings,  int amount)?  pizza,TResult Function( Dish dish,  SideDish? selectedSideDish,  MeatOption? selectedMeatOption,  Set<SaladExtra> selectedSaladExtras,  int amount)?  dishWithOptions,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case Pizza() when pizza != null:
 return pizza(_that.size,_that.sauce,_that.toppings,_that.amount);case DishWithOptions() when dishWithOptions != null:
-return dishWithOptions(_that.dish,_that.selectedSideDish,_that.selectedMeatOption,_that.amount);case Salad() when salad != null:
-return salad(_that.dish,_that.selectedSaladExtras,_that.amount);case _:
+return dishWithOptions(_that.dish,_that.selectedSideDish,_that.selectedMeatOption,_that.selectedSaladExtras,_that.amount);case _:
   return orElse();
 
 }
@@ -176,12 +172,11 @@ return salad(_that.dish,_that.selectedSaladExtras,_that.amount);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Size size,  Sauce sauce,  Set<Topping> toppings,  int amount)  pizza,required TResult Function( Dish dish,  SideDish? selectedSideDish,  MeatOption? selectedMeatOption,  int amount)  dishWithOptions,required TResult Function( Dish dish,  Set<SaladExtra> selectedSaladExtras,  int amount)  salad,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Size size,  Sauce sauce,  Set<Topping> toppings,  int amount)  pizza,required TResult Function( Dish dish,  SideDish? selectedSideDish,  MeatOption? selectedMeatOption,  Set<SaladExtra> selectedSaladExtras,  int amount)  dishWithOptions,}) {final _that = this;
 switch (_that) {
 case Pizza():
 return pizza(_that.size,_that.sauce,_that.toppings,_that.amount);case DishWithOptions():
-return dishWithOptions(_that.dish,_that.selectedSideDish,_that.selectedMeatOption,_that.amount);case Salad():
-return salad(_that.dish,_that.selectedSaladExtras,_that.amount);}
+return dishWithOptions(_that.dish,_that.selectedSideDish,_that.selectedMeatOption,_that.selectedSaladExtras,_that.amount);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -195,12 +190,11 @@ return salad(_that.dish,_that.selectedSaladExtras,_that.amount);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Size size,  Sauce sauce,  Set<Topping> toppings,  int amount)?  pizza,TResult? Function( Dish dish,  SideDish? selectedSideDish,  MeatOption? selectedMeatOption,  int amount)?  dishWithOptions,TResult? Function( Dish dish,  Set<SaladExtra> selectedSaladExtras,  int amount)?  salad,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Size size,  Sauce sauce,  Set<Topping> toppings,  int amount)?  pizza,TResult? Function( Dish dish,  SideDish? selectedSideDish,  MeatOption? selectedMeatOption,  Set<SaladExtra> selectedSaladExtras,  int amount)?  dishWithOptions,}) {final _that = this;
 switch (_that) {
 case Pizza() when pizza != null:
 return pizza(_that.size,_that.sauce,_that.toppings,_that.amount);case DishWithOptions() when dishWithOptions != null:
-return dishWithOptions(_that.dish,_that.selectedSideDish,_that.selectedMeatOption,_that.amount);case Salad() when salad != null:
-return salad(_that.dish,_that.selectedSaladExtras,_that.amount);case _:
+return dishWithOptions(_that.dish,_that.selectedSideDish,_that.selectedMeatOption,_that.selectedSaladExtras,_that.amount);case _:
   return null;
 
 }
@@ -290,12 +284,19 @@ as int,
 
 
 class DishWithOptions extends CartItem {
-  const DishWithOptions({required this.dish, this.selectedSideDish, this.selectedMeatOption, required this.amount}): super._();
+  const DishWithOptions({required this.dish, this.selectedSideDish, this.selectedMeatOption, final  Set<SaladExtra> selectedSaladExtras = const {}, required this.amount}): _selectedSaladExtras = selectedSaladExtras,super._();
   
 
  final  Dish dish;
  final  SideDish? selectedSideDish;
  final  MeatOption? selectedMeatOption;
+ final  Set<SaladExtra> _selectedSaladExtras;
+@JsonKey() Set<SaladExtra> get selectedSaladExtras {
+  if (_selectedSaladExtras is EqualUnmodifiableSetView) return _selectedSaladExtras;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_selectedSaladExtras);
+}
+
 @override final  int amount;
 
 /// Create a copy of CartItem
@@ -308,16 +309,16 @@ $DishWithOptionsCopyWith<DishWithOptions> get copyWith => _$DishWithOptionsCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DishWithOptions&&(identical(other.dish, dish) || other.dish == dish)&&const DeepCollectionEquality().equals(other.selectedSideDish, selectedSideDish)&&const DeepCollectionEquality().equals(other.selectedMeatOption, selectedMeatOption)&&(identical(other.amount, amount) || other.amount == amount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DishWithOptions&&(identical(other.dish, dish) || other.dish == dish)&&const DeepCollectionEquality().equals(other.selectedSideDish, selectedSideDish)&&const DeepCollectionEquality().equals(other.selectedMeatOption, selectedMeatOption)&&const DeepCollectionEquality().equals(other._selectedSaladExtras, _selectedSaladExtras)&&(identical(other.amount, amount) || other.amount == amount));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,dish,const DeepCollectionEquality().hash(selectedSideDish),const DeepCollectionEquality().hash(selectedMeatOption),amount);
+int get hashCode => Object.hash(runtimeType,dish,const DeepCollectionEquality().hash(selectedSideDish),const DeepCollectionEquality().hash(selectedMeatOption),const DeepCollectionEquality().hash(_selectedSaladExtras),amount);
 
 @override
 String toString() {
-  return 'CartItem.dishWithOptions(dish: $dish, selectedSideDish: $selectedSideDish, selectedMeatOption: $selectedMeatOption, amount: $amount)';
+  return 'CartItem.dishWithOptions(dish: $dish, selectedSideDish: $selectedSideDish, selectedMeatOption: $selectedMeatOption, selectedSaladExtras: $selectedSaladExtras, amount: $amount)';
 }
 
 
@@ -328,7 +329,7 @@ abstract mixin class $DishWithOptionsCopyWith<$Res> implements $CartItemCopyWith
   factory $DishWithOptionsCopyWith(DishWithOptions value, $Res Function(DishWithOptions) _then) = _$DishWithOptionsCopyWithImpl;
 @override @useResult
 $Res call({
- Dish dish, SideDish? selectedSideDish, MeatOption? selectedMeatOption, int amount
+ Dish dish, SideDish? selectedSideDish, MeatOption? selectedMeatOption, Set<SaladExtra> selectedSaladExtras, int amount
 });
 
 
@@ -345,96 +346,12 @@ class _$DishWithOptionsCopyWithImpl<$Res>
 
 /// Create a copy of CartItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? dish = null,Object? selectedSideDish = freezed,Object? selectedMeatOption = freezed,Object? amount = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? dish = null,Object? selectedSideDish = freezed,Object? selectedMeatOption = freezed,Object? selectedSaladExtras = null,Object? amount = null,}) {
   return _then(DishWithOptions(
 dish: null == dish ? _self.dish : dish // ignore: cast_nullable_to_non_nullable
 as Dish,selectedSideDish: freezed == selectedSideDish ? _self.selectedSideDish : selectedSideDish // ignore: cast_nullable_to_non_nullable
 as SideDish?,selectedMeatOption: freezed == selectedMeatOption ? _self.selectedMeatOption : selectedMeatOption // ignore: cast_nullable_to_non_nullable
-as MeatOption?,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
-as int,
-  ));
-}
-
-/// Create a copy of CartItem
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$DishCopyWith<$Res> get dish {
-  
-  return $DishCopyWith<$Res>(_self.dish, (value) {
-    return _then(_self.copyWith(dish: value));
-  });
-}
-}
-
-/// @nodoc
-
-
-class Salad extends CartItem {
-  const Salad({required this.dish, final  Set<SaladExtra> selectedSaladExtras = const {}, required this.amount}): _selectedSaladExtras = selectedSaladExtras,super._();
-  
-
- final  Dish dish;
- final  Set<SaladExtra> _selectedSaladExtras;
-@JsonKey() Set<SaladExtra> get selectedSaladExtras {
-  if (_selectedSaladExtras is EqualUnmodifiableSetView) return _selectedSaladExtras;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(_selectedSaladExtras);
-}
-
-@override final  int amount;
-
-/// Create a copy of CartItem
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$SaladCopyWith<Salad> get copyWith => _$SaladCopyWithImpl<Salad>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Salad&&(identical(other.dish, dish) || other.dish == dish)&&const DeepCollectionEquality().equals(other._selectedSaladExtras, _selectedSaladExtras)&&(identical(other.amount, amount) || other.amount == amount));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,dish,const DeepCollectionEquality().hash(_selectedSaladExtras),amount);
-
-@override
-String toString() {
-  return 'CartItem.salad(dish: $dish, selectedSaladExtras: $selectedSaladExtras, amount: $amount)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $SaladCopyWith<$Res> implements $CartItemCopyWith<$Res> {
-  factory $SaladCopyWith(Salad value, $Res Function(Salad) _then) = _$SaladCopyWithImpl;
-@override @useResult
-$Res call({
- Dish dish, Set<SaladExtra> selectedSaladExtras, int amount
-});
-
-
-$DishCopyWith<$Res> get dish;
-
-}
-/// @nodoc
-class _$SaladCopyWithImpl<$Res>
-    implements $SaladCopyWith<$Res> {
-  _$SaladCopyWithImpl(this._self, this._then);
-
-  final Salad _self;
-  final $Res Function(Salad) _then;
-
-/// Create a copy of CartItem
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? dish = null,Object? selectedSaladExtras = null,Object? amount = null,}) {
-  return _then(Salad(
-dish: null == dish ? _self.dish : dish // ignore: cast_nullable_to_non_nullable
-as Dish,selectedSaladExtras: null == selectedSaladExtras ? _self._selectedSaladExtras : selectedSaladExtras // ignore: cast_nullable_to_non_nullable
+as MeatOption?,selectedSaladExtras: null == selectedSaladExtras ? _self._selectedSaladExtras : selectedSaladExtras // ignore: cast_nullable_to_non_nullable
 as Set<SaladExtra>,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as int,
   ));

@@ -50,63 +50,7 @@ class CartView extends StatelessWidget {
                   itemCount: items.length,
                   itemBuilder: (context, index) {
                     final item = items[index];
-                    return Container(
-                      color: index % 2 == 1 ? const Color(0xFFFFF3E0) : Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  '${item.amount}x ${item.displayName}',
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                for (String extraDetail in item.extraDetails) ...[
-                                  Text(
-                                    extraDetail,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(fontSize: 16)
-                                  )
-                                ]
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                '${item.price} Ft',
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              PancserButton(
-                                text: 'TÖRÖL',
-                                onPressed: () {
-                                  context.read<CartBloc>().add(CartItemDeleted(item: item));
-                                },
-                                width: 100,
-                                height: 40,
-                                fontSize: 14,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    );
+                    return CartListItem(item: item, index: index);
                   },
                 );
               },
@@ -154,6 +98,78 @@ class CartView extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class CartListItem extends StatelessWidget {
+  const CartListItem({
+    super.key,
+    required this.item,
+    required this.index
+  });
+
+  final CartItem item;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: index % 2 == 1 ? const Color(0xFFFFF3E0) : Colors.white,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${item.amount}x ${item.displayName}',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (String extraDetail in item.extraDetails) ...[
+                  Text(
+                    extraDetail,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 16)
+                  )
+                ]
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '${item.price} Ft',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              PancserButton(
+                text: 'TÖRÖL',
+                onPressed: () {
+                  context.read<CartBloc>().add(CartItemDeleted(item: item));
+                },
+                width: 100,
+                height: 40,
+                fontSize: 14,
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
