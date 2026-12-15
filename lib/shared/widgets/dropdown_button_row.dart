@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 class DropdownButtonRow<T> extends StatelessWidget {
   final String label;
   final List<T> options;
-  final String Function(T) optionToString;
+  final String Function(T) optionToDisplayOption;
   final void Function(T?)? onChanged;
   final String validationMessage;
   final T? value;
@@ -13,7 +13,7 @@ class DropdownButtonRow<T> extends StatelessWidget {
     super.key,
     required this.label,
     required this.options,
-    required this.optionToString,
+    required this.optionToDisplayOption,
     required this.value,
     this.onChanged,
     this.validationMessage = 'Kérjük válassz!',
@@ -43,7 +43,7 @@ class DropdownButtonRow<T> extends StatelessWidget {
                 value: value,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: Text(optionToString(value), softWrap: true),
+                  child: Text(optionToDisplayOption(value), softWrap: true),
                 ),
               );
             }).toList(),
@@ -51,7 +51,7 @@ class DropdownButtonRow<T> extends StatelessWidget {
               return Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  optionToString(value),
+                  optionToDisplayOption(value),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),

@@ -55,7 +55,7 @@ class _OrderPageState extends State<OrderPage> {
                 DropdownButtonRow(
                   label: 'Város: *',
                   options: ['2120 Dunakeszi', '2121 Fót', '2131 Göd'],
-                  optionToString: (val) => val,
+                  optionToDisplayOption: (val) => val,
                   value: '2120 Dunakeszi',
                 ),
                 const SizedBox(height: 12),
@@ -111,14 +111,14 @@ class _OrderPageState extends State<OrderPage> {
                 DropdownButtonRow(
                   label: 'Fizetés: *',
                   options: const ['Készpénz', 'Bankkártya'],
-                  optionToString: (val) => val,
+                  optionToDisplayOption: (val) => val,
                   value: 'Készpénz',
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonRow(
                   label: 'Szállítás: *',
                   options: ['Házhozszállítás', 'Személyes átvétel'],
-                  optionToString: (val) => val,
+                  optionToDisplayOption: (val) => val,
                   value: 'Házhozszállítás',
                 ),
                 const SizedBox(height: 20),

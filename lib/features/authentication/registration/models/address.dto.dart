@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../../shared/utilities/functions.dart';
+
 part 'address.dto.g.dart';
 part 'address.dto.freezed.dart';
 
@@ -22,6 +24,3 @@ abstract class AddressDto with _$AddressDto {
 
   factory AddressDto.fromJson(Map<String, dynamic> json) => _$AddressDtoFromJson(json);
 }
-
-String? optionalFieldToJson(String? value) =>
-    value == null || value.isEmpty ? null : value;

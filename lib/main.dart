@@ -12,10 +12,10 @@ import 'features/buy/repository/dish_repository.dart';
 void main() {
   final userAccessDataStorage = UserAccessDataStorage();
   runApp(
-      NemPancserApp(
-        storage: userAccessDataStorage,
-        pancserClient: PancserClient(
-            createDioInstance(userAccessDataStorage: userAccessDataStorage)
+    NemPancserApp(
+      storage: userAccessDataStorage,
+      pancserClient: PancserClient(
+        createDioInstance(userAccessDataStorage: userAccessDataStorage)
       ),
     )
   );

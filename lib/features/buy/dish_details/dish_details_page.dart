@@ -174,7 +174,7 @@ class DishDetailsView extends StatelessWidget {
                               return DropdownButtonRow<SideDish>(
                                 label: 'Köret',
                                 options: sideDishes,
-                                optionToString: (sideDish) => '${sideDish.name}: ${sideDish.price} Ft',
+                                optionToDisplayOption: (sideDish) => '${sideDish.name}: ${sideDish.price} Ft',
                                 value: selectedSideDish,
                                 onChanged: (sideDish) {
                                   context.read<DishDetailsBloc>().add(
@@ -198,7 +198,7 @@ class DishDetailsView extends StatelessWidget {
                               return DropdownButtonRow<MeatOption>(
                                 label: 'Húsféle',
                                 options: meatOptions,
-                                optionToString: (meatOption) => meatOption.name,
+                                optionToDisplayOption: (meatOption) => meatOption.name,
                                 value: selectedMeatOption,
                                 onChanged: (meatOption) {
                                   context.read<DishDetailsBloc>().add(
