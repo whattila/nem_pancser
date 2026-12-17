@@ -16,13 +16,13 @@ class UserAccessDataStorage {
   }
 
   Future<void> setUserAccessData(UserAccessData user) async {
-    _userAccessData = user;
     await _storage.write(key: _userAccessDataKey, value: jsonEncode(user));
+    _userAccessData = user;
   }
 
-  Future<void> clearData() async {
-    _userAccessData = null;
+  Future<void> deleteUserAccessData() async {
     await _storage.delete(key: _userAccessDataKey);
+    _userAccessData = null;
   }
 
   Future<UserAccessData?> _readAccessData() async {

@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nem_pancser/features/about/about_dialog.dart';
+import 'package:nem_pancser/features/authentication/repository/auth.repository.dart';
 
 import '../../shared/router/app_router.dart';
 
@@ -26,7 +28,13 @@ class DashboardPage extends StatelessWidget {
           ),
           actions: [
             TextButton(
-              onPressed: () { context.router.replaceAll([LoginRoute()]); },
+              onPressed: () async {
+                await context.read<AuthRepository>().logout();
+                if (!context.mounted) {
+                  return;
+                }
+                context.router.replaceAll([LoginRoute()]);
+              },
               child: const Text(
                 'Kijelentkezés',
                 style: TextStyle(color: Color(0xFFBD3E11)),
