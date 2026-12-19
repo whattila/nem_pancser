@@ -217,6 +217,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
+  ecache:
+    dependency: "direct main"
+    description:
+      name: ecache
+      sha256: f164acaae3032d93f391224188666f0c3fc5c24d8fc932d0cbd03b238b5d9580
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.3.0"
   email_validator:
     dependency: "direct main"
     description:
@@ -345,7 +353,7 @@ packages:
     source: sdk
     version: "0.0.0"
   freezed:
-    dependency: "direct main"
+    dependency: "direct dev"
     description:
       name: freezed
       sha256: f23ea33b3863f119b58ed1b586e881a46bd28715ddcc4dbc33104524e3434131
@@ -697,7 +705,7 @@ packages:
     source: hosted
     version: "4.9.2"
   retrofit_generator:
-    dependency: "direct main"
+    dependency: "direct dev"
     description:
       name: retrofit_generator
       sha256: "0c6468f776e449de3886b0d68fa668943e005d884e618487fdf8b1323becdf88"

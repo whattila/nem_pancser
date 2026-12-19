@@ -18,10 +18,10 @@ abstract class PancserClient {
   factory PancserClient(Dio dio, {String? baseUrl}) = _PancserClient;
 
   @POST('/auth/login')
-  Future<UserAccessData> login({@Body() required LoginDto loginDto});
+  Future<UserAccessData> login({@Body() required LoginDto dto});
 
   @POST('/auth/register')
-  Future<UserAccessData> register({@Body() required RegistrationDto registrationDto});
+  Future<UserAccessData> register({@Body() required RegistrationDto dto});
 
   @GET('/dishes/categories')
   Future<List<DishCategory>> getDishCategories();

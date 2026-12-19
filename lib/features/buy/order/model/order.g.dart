@@ -23,7 +23,7 @@ Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
   'email': instance.email,
   'paymentMode': _$PaymentModeEnumMap[instance.paymentMode]!,
   'deliveryMode': _$DeliveryModeEnumMap[instance.deliveryMode]!,
-  'comment': instance.comment,
+  'comment': ?optionalFieldToJson(instance.comment),
 };
 
 const _$PaymentModeEnumMap = {

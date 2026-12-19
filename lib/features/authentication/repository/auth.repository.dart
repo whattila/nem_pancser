@@ -3,6 +3,7 @@ import 'package:nem_pancser/features/authentication/login/models/login.dto.dart'
 import 'package:nem_pancser/features/authentication/registration/models/registration.dto.dart';
 import 'package:nem_pancser/shared/network/dio.dart';
 import 'package:nem_pancser/shared/services/pancser_client/pancser_client.dart';
+import 'package:nem_pancser/shared/services/user_access_data_storage/models/user_access_data.model.dart';
 import 'package:nem_pancser/shared/services/user_access_data_storage/user_access_data_storage.dart';
 import 'dart:developer' as developer;
 
@@ -15,38 +16,29 @@ class AuthRepository {
   final PancserClient _pancserClient;
   final UserAccessDataStorage _userAccessDataStorage;
 
-  Future<void> login(LoginDto loginData) async {
-    try {
-      final userCredentials = await _pancserClient.login(loginDto: loginData);
-      await _userAccessDataStorage.setUserAccessData(userCredentials);
-    } on DioException catch (e) {
-      throw AuthException(message: getDioErrorMessage(e));
-    } catch (e, st) {
-      developer.log('An exception occured during login:\n $e');
-      developer.log('Stacktrace:\n $st');
-      throw AuthException(message: 'Hiba a bejelentkezés során');
-    }
-  }
+  Future<void> login(LoginDto loginData) => _signIn(loginData, _pancserClient.login);
 
-  Future<void> register(RegistrationDto registrationData) async {
-    try {
-      final userCredentials = await _pancserClient.register(registrationDto: registrationData);
-      await _userAccessDataStorage.setUserAccessData(userCredentials);
-    } on DioException catch (e) {
-      throw AuthException(message: getDioErrorMessage(e));
-    } catch (e, st) {
-      developer.log('An exception occured during registration:\n $e');
-      developer.log('Stacktrace:\n $st');
-      throw AuthException(message: 'Hiba a bejelentkezés során');
-    }
-  }
-  
+  Future<void> register(RegistrationDto registrationData) => _signIn(registrationData, _pancserClient.register);
+
   Future<void> logout() async {
     try {
       await _userAccessDataStorage.deleteUserAccessData();
     } catch (e, st) {
-      developer.log('An exception occured during logout:\n $e');
+      developer.log(e.toString());
       developer.log('Stacktrace:\n $st');
+    }
+  }
+
+  Future<void> _signIn<T>(T signInDto, Future<UserAccessData> Function({required T dto}) signInMethod) async {
+    try {
+      final userCredentials = await signInMethod(dto: signInDto);
+      await _userAccessDataStorage.setUserAccessData(userCredentials);
+    } on DioException catch (e) {
+      throw AuthException(message: getDioErrorMessage(e));
+    } catch (e, st) {
+      developer.log(e.toString());
+      developer.log('Stacktrace:\n $st');
+      throw AuthException(message: 'Hiba a bejelentkezés során');
     }
   }
 }

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Order {
 
- String get name; AddressDto get address; String get phoneNumber; String get email; PaymentMode get paymentMode; DeliveryMode get deliveryMode; String? get comment;
+ String get name; AddressDto get address; String get phoneNumber; String get email; PaymentMode get paymentMode; DeliveryMode get deliveryMode;@JsonKey(toJson: optionalFieldToJson) String? get comment;
 /// Create a copy of Order
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $OrderCopyWith<$Res>  {
   factory $OrderCopyWith(Order value, $Res Function(Order) _then) = _$OrderCopyWithImpl;
 @useResult
 $Res call({
- String name, AddressDto address, String phoneNumber, String email, PaymentMode paymentMode, DeliveryMode deliveryMode, String? comment
+ String name, AddressDto address, String phoneNumber, String email, PaymentMode paymentMode, DeliveryMode deliveryMode,@JsonKey(toJson: optionalFieldToJson) String? comment
 });
 
 
@@ -168,7 +168,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  AddressDto address,  String phoneNumber,  String email,  PaymentMode paymentMode,  DeliveryMode deliveryMode,  String? comment)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  AddressDto address,  String phoneNumber,  String email,  PaymentMode paymentMode,  DeliveryMode deliveryMode, @JsonKey(toJson: optionalFieldToJson)  String? comment)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Order() when $default != null:
 return $default(_that.name,_that.address,_that.phoneNumber,_that.email,_that.paymentMode,_that.deliveryMode,_that.comment);case _:
@@ -189,7 +189,7 @@ return $default(_that.name,_that.address,_that.phoneNumber,_that.email,_that.pay
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  AddressDto address,  String phoneNumber,  String email,  PaymentMode paymentMode,  DeliveryMode deliveryMode,  String? comment)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  AddressDto address,  String phoneNumber,  String email,  PaymentMode paymentMode,  DeliveryMode deliveryMode, @JsonKey(toJson: optionalFieldToJson)  String? comment)  $default,) {final _that = this;
 switch (_that) {
 case _Order():
 return $default(_that.name,_that.address,_that.phoneNumber,_that.email,_that.paymentMode,_that.deliveryMode,_that.comment);case _:
@@ -209,7 +209,7 @@ return $default(_that.name,_that.address,_that.phoneNumber,_that.email,_that.pay
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  AddressDto address,  String phoneNumber,  String email,  PaymentMode paymentMode,  DeliveryMode deliveryMode,  String? comment)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  AddressDto address,  String phoneNumber,  String email,  PaymentMode paymentMode,  DeliveryMode deliveryMode, @JsonKey(toJson: optionalFieldToJson)  String? comment)?  $default,) {final _that = this;
 switch (_that) {
 case _Order() when $default != null:
 return $default(_that.name,_that.address,_that.phoneNumber,_that.email,_that.paymentMode,_that.deliveryMode,_that.comment);case _:
@@ -222,9 +222,9 @@ return $default(_that.name,_that.address,_that.phoneNumber,_that.email,_that.pay
 
 /// @nodoc
 
-@JsonSerializable(explicitToJson: true)
+@JsonSerializable(explicitToJson: true, includeIfNull: false)
 class _Order implements Order {
-  const _Order({required this.name, required this.address, required this.phoneNumber, required this.email, required this.paymentMode, required this.deliveryMode, this.comment});
+  const _Order({required this.name, required this.address, required this.phoneNumber, required this.email, required this.paymentMode, required this.deliveryMode, @JsonKey(toJson: optionalFieldToJson) this.comment});
   factory _Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);
 
 @override final  String name;
@@ -233,7 +233,7 @@ class _Order implements Order {
 @override final  String email;
 @override final  PaymentMode paymentMode;
 @override final  DeliveryMode deliveryMode;
-@override final  String? comment;
+@override@JsonKey(toJson: optionalFieldToJson) final  String? comment;
 
 /// Create a copy of Order
 /// with the given fields replaced by the non-null parameter values.
@@ -268,7 +268,7 @@ abstract mixin class _$OrderCopyWith<$Res> implements $OrderCopyWith<$Res> {
   factory _$OrderCopyWith(_Order value, $Res Function(_Order) _then) = __$OrderCopyWithImpl;
 @override @useResult
 $Res call({
- String name, AddressDto address, String phoneNumber, String email, PaymentMode paymentMode, DeliveryMode deliveryMode, String? comment
+ String name, AddressDto address, String phoneNumber, String email, PaymentMode paymentMode, DeliveryMode deliveryMode,@JsonKey(toJson: optionalFieldToJson) String? comment
 });
 
 

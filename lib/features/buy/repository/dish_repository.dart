@@ -1,5 +1,4 @@
-import 'dart:developer' as developer;
-
+import 'package:ecache/ecache.dart';
 import 'package:nem_pancser/features/buy/category/model/dish_category.dart';
 import 'package:nem_pancser/features/buy/create_pizza/model/pizza_property.dart';
 import 'package:nem_pancser/features/buy/dish_details/model/dish/dish.dart';
@@ -7,59 +6,94 @@ import 'package:nem_pancser/features/buy/dish_details/model/dish_accessory/dish_
 import 'package:nem_pancser/features/buy/dish_list/model/dish_header.dart';
 import 'package:nem_pancser/shared/services/pancser_client/pancser_client.dart';
 
+import '../create_pizza/dto/pizza_properties.dto.dart';
 import '../dish_details/dto/dish/dish.dto.dart';
 import '../dish_details/dto/dish_options/dish_options.dto.dart';
 
 class DishRepository {
   DishRepository(this._pancserClient);
 
+  static const _shortTtl = Duration(minutes: 10);
+  static const _longTtl = Duration(minutes: 45);
+
+  static ExpirationCache<String, T> _fixedElementCache<T extends Object>() =>
+      ExpirationCache<String, T>(capacity: 1, expiration: _longTtl);
+
+  final _dishCategories = _fixedElementCache<List<DishCategory>>();
+  final _dishOptions = _fixedElementCache<DishOptionsDto>();
+  final _saladExtras = _fixedElementCache<List<SaladExtra>>();
+  final _pizzaProperties = _fixedElementCache<PizzaPropertiesDto>();
+  final _dishLists = ExpirationCache<String, List<DishHeader>>(
+    capacity: 20,
+    expiration: _shortTtl,
+  );
+  final _dishes = ExpirationCache<String, DishDto>(
+    capacity: 100,
+    expiration: _shortTtl,
+  );
+
   final PancserClient _pancserClient;
 
-  final List<DishCategory> _dishCategories = [];
-  final List<SideDish> _sideDishes = [];
-  final List<MeatOption> _meatOptions = [];
-  final List<SaladExtra> _saladExtras = [];
-  final List<Size> _pizzaSizes = [];
-  final List<Sauce> _pizzaSauces = [];
-  final List<Topping> _pizzaToppings = [];
+  Future<List<DishCategory>> getDishCategories() =>
+    _dishCategories.getOrProduce(
+      'dishCategories',
+      (_) async => List.unmodifiable(
+        await _pancserClient.getDishCategories(),
+      ),
+    );
 
-  Future<List<DishCategory>> getDishCategories() async {
-    if (_dishCategories.isEmpty) {
-      final categories = await _pancserClient.getDishCategories();
-      _dishCategories.addAll(categories);
-    }
-    return _dishCategories;
-  }
-
-  Future<List<DishHeader>> getDishesByCategory(String categoryId) async =>
-      await _pancserClient.getDishesByCategory(id: categoryId);
+  Future<List<DishHeader>> getDishesByCategory(String categoryId) =>
+    _dishLists.getOrProduce(
+      categoryId,
+      (id) async => List.unmodifiable(
+        await _pancserClient.getDishesByCategory(id: id)
+      ),
+    );
 
   Future<(Dish, List<SideDish>?, List<MeatOption>?, List<SaladExtra>?)> getDish(String dishId) async {
-    final dishDto = await _pancserClient.getDish(id: dishId);
-    if ((dishDto.hasMeatOption && _meatOptions.isEmpty) ||
-        (dishDto.hasSideDishOption && _sideDishes.isEmpty)) {
-      final dishOptionsDto = await _pancserClient.getDishOptions();
-      _sideDishes.addAll(dishOptionsDto.sideDishes);
-      _meatOptions.addAll(dishOptionsDto.meatOptions);
-    }
-    if (dishDto.hasSaladExtraOption && _saladExtras.isEmpty) {
-      _saladExtras.addAll(await _pancserClient.getSaladExtras());
-    }
-    return (
-      dishDto.toModel(),
-      dishDto.hasSideDishOption ? _sideDishes : null,
-      dishDto.hasMeatOption ? _meatOptions : null,
-      dishDto.hasSaladExtraOption ? _saladExtras : null,
+    final dishDto = await _dishes.getOrProduce(
+      dishId,
+      (id) => _pancserClient.getDish(id: id),
     );
+
+    List<SideDish>? sideDishes;
+    List<MeatOption>? meatOptions;
+    List<SaladExtra>? saladExtras;
+
+    if (dishDto.hasSideDishOption || dishDto.hasMeatOption) {
+      final options = await _dishOptions.getOrProduce(
+        'dishOptions',
+        (_) => _pancserClient.getDishOptions(),
+      );
+      if (dishDto.hasSideDishOption) {
+        sideDishes = List.unmodifiable(options.sideDishes);
+      }
+      if (dishDto.hasMeatOption) {
+        meatOptions = List.unmodifiable(options.meatOptions);
+      }
+    }
+
+    if (dishDto.hasSaladExtraOption) {
+      saladExtras = await _saladExtras.getOrProduce(
+        'saladExtras',
+        (_) async => List.unmodifiable(
+          await _pancserClient.getSaladExtras(),
+        ),
+      );
+    }
+
+    return (dishDto.toModel(), sideDishes, meatOptions, saladExtras);
   }
 
   Future<(List<Size>, List<Sauce>, List<Topping>)> getPizzaProperties() async {
-    if (_pizzaSizes.isEmpty || _pizzaSauces.isEmpty || _pizzaToppings.isEmpty) {
-      final pizzaPropertiesDto = await _pancserClient.getPizzaProperties();
-      _pizzaSizes.addAll(pizzaPropertiesDto.sizes);
-      _pizzaSauces.addAll(pizzaPropertiesDto.sauces);
-      _pizzaToppings.addAll(pizzaPropertiesDto.toppings);
-    }
-    return (_pizzaSizes, _pizzaSauces, _pizzaToppings);
+    final properties = await _pizzaProperties.getOrProduce(
+      'pizzaProperties',
+      (_) => _pancserClient.getPizzaProperties(),
+    );
+    return (
+      List<Size>.unmodifiable(properties.sizes),
+      List<Sauce>.unmodifiable(properties.sauces),
+      List<Topping>.unmodifiable(properties.toppings),
+    );
   }
 }

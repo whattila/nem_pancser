@@ -22,12 +22,12 @@ class _PancserClient implements PancserClient {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<UserAccessData> login({required LoginDto loginDto}) async {
+  Future<UserAccessData> login({required LoginDto dto}) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(loginDto.toJson());
+    _data.addAll(dto.toJson());
     final _options = _setStreamType<UserAccessData>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -50,14 +50,12 @@ class _PancserClient implements PancserClient {
   }
 
   @override
-  Future<UserAccessData> register({
-    required RegistrationDto registrationDto,
-  }) async {
+  Future<UserAccessData> register({required RegistrationDto dto}) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(registrationDto.toJson());
+    _data.addAll(dto.toJson());
     final _options = _setStreamType<UserAccessData>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
